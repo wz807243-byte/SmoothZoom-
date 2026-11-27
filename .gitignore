@@ -1,0 +1,34 @@
+# Build & release artifacts
+build/
+build-*/
+out/
+dist/
+cmake-build-*/
+
+# Runtime user config & logs (never commit personal settings or usage logs)
+config.ini
+*.ini.tmp
+logs/
+*.log
+
+# Compiled binaries & intermediates
+*.exe
+*.dll
+*.obj
+*.o
+*.a
+*.lib
+*.pdb
+*.ilk
+*.zip
+
+# IDE & OS metadata
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+.DS_Store
+CMakeUserPresets.json

@@ -1,0 +1,92 @@
+; SmoothZoom Configuration Example (UTF-8)
+; SmoothZoom.exe auto-generates config.ini on first launch.
+; After editing, click 'Reload Config' in the system tray menu to apply immediately.
+
+[Engine]
+; UI language: en (English, default) | zh (Simplified Chinese)
+language = en
+; Zoom routing mode:
+;   auto      = Smart Hybrid (Recommended: lossless touch pinch in browsers/PDF/photos + global zoom elsewhere)
+;   pinch     = Lossless touch pinch only (100% native resolution, touch-capable apps only)
+;   magnifier = Global fullscreen zoom only (all apps/desktop)
+zoom_mode = auto
+; Global zoom rendering backend:
+;   dxgi_gpu      = DXGI Desktop Duplication + D3D11 Anti-Ringing Bicubic + FidelityFX CAS GPU Sharpening (Recommended)
+;   magnification = Native Windows Magnification API (ultra-low VRAM, native OS cursor mapping)
+global_backend = dxgi_gpu
+
+[Pinch]
+; Lossless two-finger pinch zoom multiplier per wheel notch (1.04 - 2.5, recommended 1.20)
+pinch_zoom_step = 1.200
+; Lossless pinch smoothing time constant in ms (recommended 50 - 85)
+pinch_smooth_ms = 65.0
+; Auto-lift delay after scrolling stops in ms (recommended 180 - 260)
+pinch_release_delay_ms = 220.0
+; Process allowlist routed to lossless two-finger pinch in auto mode (comma-separated, case-insensitive)
+pinch_apps = chrome.exe,msedge.exe,firefox.exe,brave.exe,vivaldi.exe,opera.exe,arc.exe,360chrome.exe,360se.exe,qqbrowser.exe,photos.exe,photosapp.exe,microsoft.photos.exe,maps.exe,onenote.exe,acrobat.exe,acrord32.exe,foxitpdfreader.exe,sumatrapdf.exe,wps.exe,winword.exe,excel.exe,powerpnt.exe,figma.exe
+
+[AppZoom]
+; Enable in-app stepped vector zoom (default false for 60-144Hz smoothness; set true for crisp stepped DOM/font zoom)
+enable_app_zoom = false
+; Auto-detect other Electron / Chromium desktop apps for stepped vector zoom (requires enable_app_zoom = true)
+auto_detect_electron_app_zoom = false
+; Minimum interval between stepped in-app zoom events in ms (recommended 30 - 65)
+app_zoom_min_interval_ms = 65.0
+; Process allowlist for native Ctrl+=/−/0 vector zoom (comma-separated, case-insensitive)
+app_zoom_apps = antigravity.exe,chatgpt.exe,codex.exe,code.exe,code - insiders.exe,cursor.exe,windsurf.exe,trae.exe,claude.exe,obsidian.exe,notion.exe,slack.exe,discord.exe,teams.exe,ms-teams.exe,feishu.exe,dingtalk.exe,windowsterminal.exe,notepad.exe,ocs desktop.exe,postman.exe,typora.exe
+; Process allowlist for native Ctrl+Wheel zoom (JetBrains/VS/Notepad++/WeChat, etc.)
+ctrl_wheel_apps = devenv.exe,notepad++.exe,sublime_text.exe,idea64.exe,pycharm64.exe,clion64.exe,webstorm64.exe,rider64.exe,goland64.exe,datagrip64.exe,studio64.exe,wechat.exe,weixin.exe
+; Highest-priority override list forcing global smooth zoom only
+mag_only_apps =
+
+[Debounce]
+; Same-direction mechanical wheel switch debounce window in ms (0 = off, recommended 15 - 25)
+wheel_debounce_ms = 18.0
+; Reverse-direction wheel encoder glitch filter window in ms (0 = off, recommended 50 - 80)
+wheel_reverse_debounce_ms = 65.0
+; Optical mouse micro-jitter deadzone radius in physical pixels while zoomed (0 = off, recommended 2 - 5)
+cursor_deadzone_px = 3.0
+
+[Zoom]
+; Maximum global zoom factor (1.5 - 32.0)
+max_zoom = 12.00
+; Global zoom multiplier per wheel notch (1.03 - 3.0, recommended 1.25)
+zoom_step = 1.250
+; Global zoom smoothing time constant in ms (0 = instant, recommended 55 - 95)
+zoom_smooth_ms = 75.0
+; Global viewport pan smoothing time constant in ms (0 = instant, recommended 30 - 65)
+pan_smooth_ms = 45.0
+; Windows Magnification API bilinear smoothing (Magnification backend only; false = crisp nearest, true = bilinear)
+bitmap_smoothing = false
+; DXGI GPU backend AMD FidelityFX CAS sharpening strength (0.0 = bicubic only, 0.75 = balanced recommended, 1.0 = strong)
+gpu_sharpen_strength = 0.75
+; Auto-snap back to 1.0x when zooming out below this threshold
+snap_to_one_threshold = 1.020
+
+[Behavior]
+; Global zoom viewport follow mode: proportional | centered | edge_push | fixed (no mouse follow)
+follow_mode = proportional
+; Edge push margin ratio (0.05 - 0.45, edge_push mode only)
+edge_margin_ratio = 0.18
+; Invert mouse wheel zoom direction (true/false)
+invert_wheel = false
+
+[Input]
+; Zoom trigger key: ctrl_alt | win | alt | ctrl_win | ctrl_shift | xbutton1 | xbutton2 or custom e.g. ctrl+space / alt+xbutton1 / capslock / f8
+modifier = ctrl_alt
+; Register global hotkeys: Ctrl+Alt+0 (Reset), Ctrl+Alt+= (Zoom In), Ctrl+Alt+- (Zoom Out)
+enable_hotkeys = true
+
+[AutoDisable]
+; Auto-suspend mouse hook, hotkeys, and zoom whenever any listed game/app is running (foreground OR background); auto-resumes on exit
+enable_auto_disable = true
+; Process names that trigger auto-disable (comma-separated, case-insensitive; e.g. Apex Legends = r5apex.exe,r5apex_dx12.exe)
+auto_disable_apps = r5apex.exe,r5apex_dx12.exe,cs2.exe,valorant-win64-shipping.exe,tslgame.exe,overwatch.exe,rainbowsix.exe,fortniteclient-win64-shipping.exe,deltaforceclient-win64-shipping.exe,naraka.exe,cod.exe,league of legends.exe,dota2.exe,yuanshen.exe,genshinimpact.exe,starrail.exe,zenlesszonezero.exe
+
+[Logging]
+; Log level: trace | debug | info | warn | error
+level = info
+; Maximum single log file size before rotation (KB)
+max_file_size_kb = 1024
+; Maximum rotated log files to retain
+max_files = 5
